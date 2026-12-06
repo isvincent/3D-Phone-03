@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f6f2" />
+    <meta name="description" content="探索七組手機零件的互動 3D 拆解展間，支援觸控、安裝與離線使用。" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>手機結構・拆解研究所</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="wordmark">
+          <div class="brand-icon" data-icon="layers"></div>
+          <div><strong>拆解研究所</strong><small>TEARDOWN LAB</small></div>
+        </div>
+        <div class="header-actions">
+          <button class="utility" id="install" type="button" aria-label="安裝應用程式" title="安裝應用程式" hidden>
+            <span data-icon="install"></span><span>安裝</span>
+          </button>
+          <button class="utility" id="sound" type="button" aria-pressed="false">
+            <span data-icon="volumeOff"></span><span>音效關閉</span>
+          </button>
+          <button class="utility guide-toggle" id="guide" type="button" aria-expanded="false" aria-controls="guide-panel">
+            <span data-icon="user"></span><span>研究員導覽</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow"><span></span> 互動工程圖鑑 <i></i> ENGINEERING ATLAS</div>
+          <h1 id="page-title">手機結構<span>.</span></h1>
+          <p>拆開一支手機，看看七組零件如何一起運作。</p>
+        </div>
+        <div class="mode-control" role="group" aria-label="場景">
+          <button id="model-mode" type="button" aria-pressed="true"><span data-icon="box"></span>拆解模型</button>
+          <button id="lab-mode" type="button" aria-pressed="false"><span data-icon="lab"></span>實驗室</button>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="stage panel" aria-labelledby="stage-title">
+          <div class="stage-heading">
+            <div class="stage-title"><span data-icon="crosshair"></span><h2 id="stage-title">立體拆解視窗</h2></div>
+            <div class="stage-status"><span></span> <span id="stage-status">拆解視圖</span></div>
+          </div>
+
+          <div class="viewport" id="viewport">
+            <div class="canvas-host" id="canvas-host"></div>
+            <div class="viewport-id mono"><span>MODEL / S-01</span><span id="view-label">PERSPECTIVE</span></div>
+            <div class="annotation-layer" id="annotations"></div>
+            <div class="camera-tools" id="camera-tools" role="group" aria-label="鏡頭控制">
+              <button id="reset" type="button" title="回到全景" aria-label="回到全景" data-icon="home"></button>
+              <button id="zoom-in" type="button" title="放大" aria-label="放大" data-icon="plus"></button>
+              <button id="zoom-out" type="button" title="縮小" aria-label="縮小" data-icon="minus"></button>
+              <button id="labels" type="button" title="零件標註" aria-label="零件標註" aria-pressed="true" data-icon="tags"></button>
+            </div>
+            <div class="orientation" aria-hidden="true">
+              <span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span>
+              <svg viewBox="0 0 48 45"><path d="M23 29L40 33M23 29V8M23 29L7 39"/><circle cx="23" cy="29" r="2.5"/></svg>
+            </div>
+            <div class="viewport-hint"><span data-icon="rotate"></span><span class="desktop-hint">拖曳旋轉 · 滾輪縮放</span><span class="touch-hint">單指旋轉 · 雙指縮放</span></div>
+            <div class="scene-message" id="scene-message" role="status">正在載入 3D 模型…</div>
+            <div class="guide-card" id="guide-panel" hidden>
+              <div class="guide-card-head">
+                <span class="guide-avatar" data-icon="user"></span>
+                <div><strong>研究員小林</strong><small id="guide-progress">實驗室導覽</small></div>
+                <button class="icon-button" id="close-guide" type="button" aria-label="關閉導覽" data-icon="close"></button>
+              </div>
+              <p id="guide-copy"></p>
+              <button class="guide-next" id="guide-next" type="button"><span>下一站</span><span data-icon="arrowRight"></span></button>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <button class="play-button" id="play" type="button" title="播放拆組動畫" aria-label="播放拆組動畫" data-icon="play"></button>
+            <div class="range-control">
+              <div class="range-heading"><label for="spread">拆解程度</label><output id="spread-value" for="spread">100%</output></div>
+              <input type="range" id="spread" min="0" max="100" value="100" />
+              <div class="range-ends"><span>組裝</span><span>完全拆解</span></div>
+            </div>
+            <button id="assembly" class="assembly" type="button"><span data-icon="assemble"></span><span>組裝模型</span></button>
+          </div>
+        </section>
+
+        <aside class="parts panel" aria-labelledby="parts-title">
+          <div class="panel-heading parts-heading">
+            <div class="section-label">COMPONENT INDEX</div>
+            <div class="heading-row"><h2 id="parts-title">零件索引</h2><span class="count">07</span></div>
+          </div>
+          <div id="part-list" class="part-list" role="group" aria-label="選取零件"></div>
+          <div class="parts-footer"><span data-icon="pointer"></span> 點選零件查看結構</div>
+        </aside>
+
+        <aside class="inspector panel" aria-labelledby="inspector-title">
+          <div class="panel-heading">
+            <div class="section-label">PART INSPECTOR</div>
+            <div class="heading-row"><h2 id="inspector-title">零件檢視</h2><span class="inspect-icon" data-icon="scan"></span></div>
+          </div>
+          <div id="part-detail" class="part-detail" aria-live="polite"></div>
+          <div class="monitor">
+            <div class="monitor-top"><span><i></i> 運作監測</span><span class="monitor-tag">SIM</span></div>
+            <div class="monitor-reading"><strong id="reading">0 W</strong><span id="signal-label">輸出功率</span></div>
+            <canvas id="signal" width="440" height="95" role="img" aria-label="零件運作模擬訊號圖"></canvas>
+          </div>
+          <div class="inspector-action">
+            <button type="button" id="simulate" aria-pressed="false"><span data-icon="pulse"></span><span id="simulate-label">模擬運作</span><span data-icon="arrowRight"></span></button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <span><i></i> <span id="system-status">載入 3D 場景</span><span id="offline-status" role="status" hidden>離線模式</span></span>
+        <span class="status-note">S-01 教學示意模型<span class="separator"></span>儀表顯示模擬數值</span>
+        <span class="tech mono">THREE.JS <i></i> WEBGL</span>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
